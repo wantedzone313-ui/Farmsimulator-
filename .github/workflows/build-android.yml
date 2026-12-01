@@ -40,10 +40,16 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOF
 
+      - name: Install Android Template & Import Project
+        run: |
+          mkdir -p android/build
+          unzip -o ~/.local/share/godot/export_templates/4.3.stable/android_source.zip -d android/build
+          godot --headless --import
+
       - name: Export APK
         run: |
           mkdir -p build
-          godot --headless --export-debug "Android" build/FarmSimulator.apk
+          godot --headless --verbose --export-debug "Android" build/FarmSimulator.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
