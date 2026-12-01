@@ -1,0 +1,27 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3-stable
+          include-templates: true
+
+      - name: Export
+        run: |
+          mkdir -p build
+          godot --headless --export-debug "Android" build/FarmSimulator.apk || true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FarmSimulator-APK
+          path: build/
