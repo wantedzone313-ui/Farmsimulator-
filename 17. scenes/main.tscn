@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://main001"]
+
+[ext_resource type="PackedScene" path="res://scenes/vehicles/tractor.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/house.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/market.tscn" id="3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(120, 120)
+
+[sub_resource type="BoxShape3D" id="BoxShape_1"]
+size = Vector3(120, 1, 120)
+
+[node name="Main" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape_1")
+
+[node name="Tractor" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="House" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -20)
+
+[node name="Market" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -15)
