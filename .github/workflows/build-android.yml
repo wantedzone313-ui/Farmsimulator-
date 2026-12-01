@@ -33,6 +33,7 @@ jobs:
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/.config/godot/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
           cat <<EOF > ~/.config/godot/editor_settings-4.3.tres
           [gd_resource type="EditorSettings" format=3]
+
           [resource]
           export/android/android_sdk_path = "$ANDROID_HOME"
           export/android/debug_keystore = "$HOME/.config/godot/debug.keystore"
@@ -40,11 +41,8 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOF
 
-      - name: Install Android Template & Import Project
-        run: |
-          mkdir -p android/build
-          unzip -o ~/.local/share/godot/export_templates/4.3.stable/android_source.zip -d android/build
-          godot --headless --import
+      - name: Import Project
+        run: godot --headless --import
 
       - name: Export APK
         run: |
@@ -56,3 +54,4 @@ jobs:
         with:
           name: FarmSimulator-APK
           path: build/FarmSimulator.apk
+          
