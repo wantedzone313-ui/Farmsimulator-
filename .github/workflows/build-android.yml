@@ -20,12 +20,17 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v1
-        with:
-          version: '4.3.0'
-          use-dotnet: false
-          include-templates: true
+      - name: Setup Godot & Export Templates
+        run: |
+          wget -q https://github.com
+          unzip -q Godot_v4.3-stable_linux.x86_64.zip
+          sudo mv Godot_v4.3-stable_linux.x86_64 /usr/local/bin/godot
+          chmod +x /usr/local/bin/godot
+
+          wget -q https://github.com
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          unzip -q Godot_v4.3-stable_export_templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
 
       - name: Import Project First
         run: godot --headless --import || true
@@ -38,7 +43,6 @@ jobs:
           echo "export/android/debug_keystore = \"$HOME/.config/godot/debug.keystore\"" >> ~/.config/godot/editor_settings-4.3.tres
           echo "export/android/debug_keystore_user = \"androiddebugkey\"" >> ~/.config/godot/editor_settings-4.3.tres
           echo "export/android/debug_keystore_pass = \"android\"" >> ~/.config/godot/editor_settings-4.3.tres
-          cat ~/.config/godot/editor_settings-4.3.tres
 
       - name: Export APK
         run: |
@@ -50,4 +54,3 @@ jobs:
         with:
           name: FarmSimulator-APK
           path: build/FarmSimulator.apk
-          
